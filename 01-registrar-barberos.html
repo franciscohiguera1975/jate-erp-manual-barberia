@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Registrar barberos — JATE — Módulo Barbería</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jate-bg: #0b0f19;
+  --jate-bg-elevated: #10182b;
+  --jate-bg-card: #161f35;
+  --jate-border: #232d45;
+  --jate-text: #e7eaf2;
+  --jate-text-secondary: #9aa5bd;
+  --jate-accent: #3b82f6;
+  --jate-accent-light: #60a5fa;
+  --jate-success: #22c55e;
+  --jate-danger: #f87171;
+  --sidebar-width: 290px;
+  --toc-width: 240px;
+  --code-bg: #0d1424;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  background: var(--jate-bg);
+  color: var(--jate-text);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid var(--jate-accent);
+}
+
+.logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--jate-accent) 0%, var(--jate-accent-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-text { flex: 1; min-width: 200px; }
+
+h1.header-title {
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  color: var(--jate-text-secondary);
+  margin: 2px 0 0;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--jate-bg-elevated);
+  padding: 1.5rem;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  border-right: 1px solid var(--jate-border);
+  flex-shrink: 0;
+}
+
+.toc-sidebar {
+  width: var(--toc-width);
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3, .toc-sidebar h3 {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--jate-accent);
+}
+
+.sidebar h3:first-child, .toc-sidebar h3:first-child { margin-top: 0; }
+
+.modules-list ul, .toc-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-list li, .toc-list li { margin-bottom: 0.25rem; }
+
+.modules-list a, .toc-list a {
+  text-decoration: none;
+  color: var(--jate-text-secondary);
+  font-size: 0.88rem;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.modules-list a:hover, .toc-list a:hover, .toc-list a.active {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--jate-accent-light);
+}
+
+.modules-list a.current {
+  background: var(--jate-accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 3rem;
+  max-width: 820px;
+}
+
+main h1 {
+  font-size: 1.7rem;
+  color: #fff;
+  margin-top: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--jate-border);
+}
+
+main h2 {
+  color: #fff;
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--jate-border);
+  padding-bottom: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+main h3 {
+  color: var(--jate-accent-light);
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
+p { margin-bottom: 1rem; color: var(--jate-text); }
+
+a { color: var(--jate-accent-light); }
+
+strong { color: #fff; }
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--jate-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin: 0.5rem 0;
+}
+
+figure { margin: 1.5rem 0; }
+figcaption {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+pre {
+  position: relative;
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px var(--jate-border);
+  margin: 1.5rem 0;
+}
+
+code { font-family: 'Consolas', 'Monaco', monospace; }
+
+p code, li code {
+  background: var(--jate-bg-card);
+  color: #ffb38a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  border: 1px solid var(--jate-border);
+}
+
+button.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+button.copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+blockquote {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 1.25rem 0;
+  border-left: 4px solid var(--jate-accent);
+  background: var(--jate-bg-card);
+  color: var(--jate-text);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid var(--jate-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th { background: var(--jate-bg-card); color: #fff; }
+tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+.table-wrap { overflow-x: auto; }
+
+hr { border: none; border-top: 1px solid var(--jate-border); margin: 2rem 0; }
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text-secondary);
+  border-top: 1px solid var(--jate-border);
+  margin-top: auto;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1150px) {
+  .toc-sidebar { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .container { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--jate-border);
+  }
+  main { padding: 1.5rem; max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 1rem; gap: 0.75rem; }
+  .logo-badge { width: 42px; height: 42px; font-size: 0.9rem; }
+  h1.header-title { font-size: 1.05rem; }
+  main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">JATE</div>
+  <div class="header-text">
+    <h1 class="header-title">JATE — Módulo Barbería</h1>
+    <p class="header-subtitle">Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <nav class="modules-list"><ul>
+<li><a href="index.html" class="">Inicio</a></li>
+<li><a href="00-introduccion.html" class="">00 · Introducción</a></li>
+<li><a href="01-registrar-barberos.html" class="current">01 · Registrar barberos</a></li>
+<li><a href="02-servicios-y-comisiones.html" class="">02 · Servicios y comisiones</a></li>
+<li><a href="03-agenda-de-citas.html" class="">03 · Agenda de citas</a></li>
+<li><a href="04-ordenes-y-servicios-realizados.html" class="">04 · Órdenes y servicios realizados</a></li>
+<li><a href="05-adelantos-pagos-liquidaciones.html" class="">05 · Adelantos, pagos y liquidaciones</a></li>
+<li><a href="06-vista-del-barbero.html" class="">06 · Vista del barbero</a></li>
+<li><a href="07-empresas-y-acceso.html" class="">07 · Empresas y acceso</a></li>
+<li><a href="08-panel-de-plataforma.html" class="">08 · Panel de plataforma</a></li>
+<li><a href="09-preguntas-frecuentes.html" class="">09 · Preguntas frecuentes</a></li>
+    </ul></nav>
+  </aside>
+
+  <main>
+<h1>Registrar barberos</h1>
+<p>Esta guía explica cómo dar de alta un barbero en la pantalla <strong>Barberos</strong>, y cómo funciona el acceso de usuario que le permite consultar sus propias citas y producción.</p>
+<section id="idea-clave-primero-persona-después-opcional-acceso" class="level2">
+<h2>Idea clave: primero persona, después (opcional) acceso</h2>
+<p>Un barbero siempre se registra <strong>primero como persona</strong> (su nombre, identificación, correo, teléfono). El acceso al sistema — es decir, que el barbero pueda entrar con su propio correo y contraseña — es <strong>siempre un paso aparte y opcional</strong>. Se puede:</p>
+<ul>
+<li>Activar en el mismo momento de crear al barbero, marcando una casilla, o</li>
+<li>Dejar para después, y activarlo en cualquier momento desde la ficha del barbero, o</li>
+<li>No activarlo nunca — el barbero queda registrado solo como persona, y el dueño gestiona todo por él (sus citas, sus órdenes, sus pagos) sin que el barbero necesite entrar al sistema.</li>
+</ul>
+</section>
+<section id="paso-a-paso-crear-un-barbero-nuevo" class="level2">
+<h2>Paso a paso: crear un barbero nuevo</h2>
+<figure>
+<img src="images/02-barberos-lista.png" alt="Lista de barberos" />
+<figcaption aria-hidden="true">Lista de barberos</figcaption>
+</figure>
+<ol type="1">
+<li>Ve a la pantalla <strong>Barberos</strong> y pulsa <strong>Nuevo Barbero</strong>.</li>
+<li>En el campo <strong>Persona</strong>, busca y selecciona a la persona (si esa persona aún no existe en el sistema, primero debe crearse como tal, con su nombre, identificación, correo y teléfono).</li>
+<li>Completa los datos del barbero:
+<ul>
+<li><strong>Código interno</strong> (opcional, para tu propia referencia).</li>
+<li><strong>Fecha de ingreso</strong> y, si aplica, <strong>Fecha de salida</strong>.</li>
+<li><strong>Tipo de comisión general</strong>: Porcentaje (%) o Valor fijo — ver <a href="02-servicios-y-comisiones.md">Servicios y comisiones</a> para más detalle.</li>
+<li><strong>Porcentaje general (%)</strong> o <strong>Valor fijo general</strong>, según lo anterior — se aplica a todo servicio o producto que no tenga una comisión específica configurada.</li>
+<li><strong>Color en la agenda</strong>: el color con el que se distinguirá a este barbero en el calendario de citas.</li>
+<li><strong>Observaciones</strong> (opcional).</li>
+<li>El interruptor <strong>Activo</strong> debe estar encendido para que el barbero aparezca disponible en la agenda y en las órdenes.</li>
+</ul></li>
+<li>En la sección <strong>Acceso de usuario</strong>, decide si quieres darle acceso ahora: marca la casilla <strong>“Crear acceso de usuario para que el barbero consulte sus citas y producción”</strong> si quieres que pueda entrar al sistema. Si la dejas sin marcar, el barbero queda registrado solo como persona.</li>
+<li>Pulsa <strong>Guardar</strong>.</li>
+</ol>
+<figure>
+<img src="images/03-barbero-nuevo-acceso.png" alt="Formulario de nuevo barbero con la casilla de acceso de usuario" />
+<figcaption aria-hidden="true">Formulario de nuevo barbero con la casilla de acceso de usuario</figcaption>
+</figure>
+<section id="si-marcaste-la-casilla-de-acceso" class="level3">
+<h3>Si marcaste la casilla de acceso</h3>
+<p>Al guardar aparece un cuadro titulado <strong>“Acceso de usuario creado”</strong>, con el correo y una <strong>contraseña temporal</strong>. El mensaje en pantalla lo advierte claramente:</p>
+<blockquote>
+<p>Copia esta contraseña y entrégasela al barbero ahora — no se volverá a mostrar.</p>
+</blockquote>
+<p>Anota o copia esa contraseña y entrégasela al barbero en persona (o por un medio seguro) antes de cerrar el cuadro, porque el sistema no la vuelve a mostrar en ningún otro lugar.</p>
+<p><strong>Requisito importante</strong>: para poder crear el acceso, la persona debe tener un correo electrónico registrado. Si no lo tiene, el sistema no permitirá crear el acceso hasta que se agregue un correo a esa persona.</p>
+</section>
+</section>
+<section id="dar-acceso-a-un-barbero-que-ya-existía-sin-acceso" class="level2">
+<h2>Dar acceso a un barbero que ya existía sin acceso</h2>
+<p>Si un barbero fue registrado sin acceso de usuario y más adelante quieres dárselo:</p>
+<ol type="1">
+<li>Abre la ficha del barbero (pantalla <strong>Barberos</strong>, selecciónalo de la lista).</li>
+<li>En la sección <strong>Acceso de usuario</strong> verás el mensaje “Este barbero aún no tiene acceso de usuario” junto a un botón <strong>Crear acceso</strong>.</li>
+</ol>
+<figure>
+<img src="images/04-barbero-sin-acceso-boton.png" alt="Ficha de un barbero sin acceso, con el botón Crear acceso" />
+<figcaption aria-hidden="true">Ficha de un barbero sin acceso, con el botón Crear acceso</figcaption>
+</figure>
+<ol start="3" type="1">
+<li>Pulsa <strong>Crear acceso</strong>. Aparecerá el mismo cuadro con el correo y la contraseña temporal, que debes copiar y entregar al barbero de inmediato, por la misma razón: no se vuelve a mostrar después.</li>
+</ol>
+</section>
+<section id="si-el-barbero-ya-tiene-acceso" class="level2">
+<h2>Si el barbero ya tiene acceso</h2>
+<p>Al abrir la ficha de un barbero que ya tiene acceso, en lugar del botón verás simplemente el correo con el que entra al sistema, de solo lectura (“Tiene acceso con el correo …”). Por ahora, desde esta pantalla <strong>no es posible quitarle el acceso</strong> a un barbero una vez creado — ver <a href="09-preguntas-frecuentes.md">Preguntas frecuentes</a>.</p>
+<figure>
+<img src="images/05-barbero-con-acceso.png" alt="Ficha de un barbero que ya tiene acceso de usuario" />
+<figcaption aria-hidden="true">Ficha de un barbero que ya tiene acceso de usuario</figcaption>
+</figure>
+</section>
+<section id="para-quien-conoce-odoo" class="level2">
+<h2>Para quien conoce Odoo</h2>
+<p>Si ya has usado Odoo, este diseño te resultará familiar:</p>
+<blockquote>
+<p>En Odoo, cualquier contacto (<code>res.partner</code>) puede existir sin tener una cuenta de usuario asociada; solo se crea una cuenta de usuario cuando ese contacto necesita entrar al sistema (típicamente un empleado). Aquí pasa exactamente lo mismo: la <strong>“persona”</strong> equivale al contacto/<code>res.partner</code>, y el botón <strong>“Crear acceso”</strong> equivale a la acción de crear la cuenta de usuario de ese contacto. No todo barbero (igual que no todo contacto en Odoo) necesita un login — solo los que vayan a entrar por su cuenta a consultar su información.</p>
+</blockquote>
+</section>
+  </main>
+
+  <aside class="toc-sidebar">
+    <h3>En esta página</h3>
+    <nav class="toc-list"><ul>
+<li><a href="#idea-clave-primero-persona-después-opcional-acceso">Idea clave: primero persona, después (opcional) acceso</a></li>
+<li><a href="#paso-a-paso-crear-un-barbero-nuevo">Paso a paso: crear un barbero nuevo</a></li>
+<li><a href="#dar-acceso-a-un-barbero-que-ya-existía-sin-acceso">Dar acceso a un barbero que ya existía sin acceso</a></li>
+<li><a href="#si-el-barbero-ya-tiene-acceso">Si el barbero ya tiene acceso</a></li>
+<li><a href="#para-quien-conoce-odoo">Para quien conoce Odoo</a></li>
+    </ul></nav>
+  </aside>
+</div>
+
+<footer>
+  <p>JATE — Módulo Barbería — Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const codeBlock = btn.nextElementSibling;
+    const code = codeBlock.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copiado';
+      setTimeout(() => { btn.innerText = originalText; }, 2000);
+    });
+  });
+});
+
+const sections = document.querySelectorAll('main section[id]');
+if (sections.length) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.toc-list a').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+}
+</script>
+</body>
+</html>

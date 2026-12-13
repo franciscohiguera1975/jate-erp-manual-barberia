@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Preguntas frecuentes — JATE — Módulo Barbería</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jate-bg: #0b0f19;
+  --jate-bg-elevated: #10182b;
+  --jate-bg-card: #161f35;
+  --jate-border: #232d45;
+  --jate-text: #e7eaf2;
+  --jate-text-secondary: #9aa5bd;
+  --jate-accent: #3b82f6;
+  --jate-accent-light: #60a5fa;
+  --jate-success: #22c55e;
+  --jate-danger: #f87171;
+  --sidebar-width: 290px;
+  --toc-width: 240px;
+  --code-bg: #0d1424;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  background: var(--jate-bg);
+  color: var(--jate-text);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid var(--jate-accent);
+}
+
+.logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--jate-accent) 0%, var(--jate-accent-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-text { flex: 1; min-width: 200px; }
+
+h1.header-title {
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  color: var(--jate-text-secondary);
+  margin: 2px 0 0;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--jate-bg-elevated);
+  padding: 1.5rem;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  border-right: 1px solid var(--jate-border);
+  flex-shrink: 0;
+}
+
+.toc-sidebar {
+  width: var(--toc-width);
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3, .toc-sidebar h3 {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--jate-accent);
+}
+
+.sidebar h3:first-child, .toc-sidebar h3:first-child { margin-top: 0; }
+
+.modules-list ul, .toc-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-list li, .toc-list li { margin-bottom: 0.25rem; }
+
+.modules-list a, .toc-list a {
+  text-decoration: none;
+  color: var(--jate-text-secondary);
+  font-size: 0.88rem;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.modules-list a:hover, .toc-list a:hover, .toc-list a.active {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--jate-accent-light);
+}
+
+.modules-list a.current {
+  background: var(--jate-accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 3rem;
+  max-width: 820px;
+}
+
+main h1 {
+  font-size: 1.7rem;
+  color: #fff;
+  margin-top: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--jate-border);
+}
+
+main h2 {
+  color: #fff;
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--jate-border);
+  padding-bottom: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+main h3 {
+  color: var(--jate-accent-light);
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
+p { margin-bottom: 1rem; color: var(--jate-text); }
+
+a { color: var(--jate-accent-light); }
+
+strong { color: #fff; }
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--jate-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin: 0.5rem 0;
+}
+
+figure { margin: 1.5rem 0; }
+figcaption {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+pre {
+  position: relative;
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px var(--jate-border);
+  margin: 1.5rem 0;
+}
+
+code { font-family: 'Consolas', 'Monaco', monospace; }
+
+p code, li code {
+  background: var(--jate-bg-card);
+  color: #ffb38a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  border: 1px solid var(--jate-border);
+}
+
+button.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+button.copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+blockquote {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 1.25rem 0;
+  border-left: 4px solid var(--jate-accent);
+  background: var(--jate-bg-card);
+  color: var(--jate-text);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid var(--jate-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th { background: var(--jate-bg-card); color: #fff; }
+tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+.table-wrap { overflow-x: auto; }
+
+hr { border: none; border-top: 1px solid var(--jate-border); margin: 2rem 0; }
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text-secondary);
+  border-top: 1px solid var(--jate-border);
+  margin-top: auto;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1150px) {
+  .toc-sidebar { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .container { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--jate-border);
+  }
+  main { padding: 1.5rem; max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 1rem; gap: 0.75rem; }
+  .logo-badge { width: 42px; height: 42px; font-size: 0.9rem; }
+  h1.header-title { font-size: 1.05rem; }
+  main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">JATE</div>
+  <div class="header-text">
+    <h1 class="header-title">JATE — Módulo Barbería</h1>
+    <p class="header-subtitle">Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <nav class="modules-list"><ul>
+<li><a href="index.html" class="">Inicio</a></li>
+<li><a href="00-introduccion.html" class="">00 · Introducción</a></li>
+<li><a href="01-registrar-barberos.html" class="">01 · Registrar barberos</a></li>
+<li><a href="02-servicios-y-comisiones.html" class="">02 · Servicios y comisiones</a></li>
+<li><a href="03-agenda-de-citas.html" class="">03 · Agenda de citas</a></li>
+<li><a href="04-ordenes-y-servicios-realizados.html" class="">04 · Órdenes y servicios realizados</a></li>
+<li><a href="05-adelantos-pagos-liquidaciones.html" class="">05 · Adelantos, pagos y liquidaciones</a></li>
+<li><a href="06-vista-del-barbero.html" class="">06 · Vista del barbero</a></li>
+<li><a href="07-empresas-y-acceso.html" class="">07 · Empresas y acceso</a></li>
+<li><a href="08-panel-de-plataforma.html" class="">08 · Panel de plataforma</a></li>
+<li><a href="09-preguntas-frecuentes.html" class="current">09 · Preguntas frecuentes</a></li>
+    </ul></nav>
+  </aside>
+
+  <main>
+<h1>Preguntas frecuentes</h1>
+<section id="tengo-que-crear-usuario-a-todos-los-barberos" class="level2">
+<h2>¿Tengo que crear usuario a todos los barberos?</h2>
+<p>No. Crear un acceso de usuario para un barbero es <strong>siempre opcional</strong>. Un barbero puede estar perfectamente registrado y operativo en el sistema (con sus citas, órdenes, comisiones y estado de cuenta) sin tener nunca un usuario propio — en ese caso, simplemente es el dueño o administrador quien gestiona todo por él. Ver <a href="01-registrar-barberos.md">Registrar barberos</a>.</p>
+</section>
+<section id="qué-pasa-si-el-barbero-pierde-su-contraseña" class="level2">
+<h2>¿Qué pasa si el barbero pierde su contraseña?</h2>
+<p>Hoy en día, revisando el sistema, <strong>no existe un flujo de “olvidé mi contraseña”</strong> para que el propio barbero (ni ningún otro usuario) la recupere por sí mismo. Si un barbero olvida su contraseña, el dueño del negocio debe contactar a quien administra el sistema para que le ayude a resolverlo. No se debe asumir ni prometer al barbero un proceso de autorecuperación de contraseña, porque actualmente no existe esa opción en pantalla.</p>
+<blockquote>
+<p><strong>Nota sobre la pantalla de inicio de sesión</strong>: el enlace <strong>“¿Olvidaste tu contraseña?”</strong> sí aparece visualmente en esa pantalla (ver la captura en <a href="00-introduccion.md">Introducción</a>), pero hoy no está conectado a ningún proceso real — no hace nada al pulsarlo. Lo mismo ocurre con <strong>“¿No tienes cuenta? Regístrate”</strong>. No ofrezcas esa opción a un barbero ni al dueño del negocio como si funcionara.</p>
+</blockquote>
+</section>
+<section id="puedo-quitarle-el-acceso-a-un-barbero-después-de-dárselo" class="level2">
+<h2>¿Puedo quitarle el acceso a un barbero después de dárselo?</h2>
+<p>Todavía no. Una vez que se le crea el acceso de usuario a un barbero, la ficha del barbero solo permite <strong>ver</strong> el correo con el que entra — no hay, por ahora, un botón para revocar o quitar ese acceso desde esta pantalla. Es una función pendiente para una versión futura.</p>
+</section>
+<section id="qué-pasa-si-un-barbero-no-tiene-correo-registrado" class="level2">
+<h2>¿Qué pasa si un barbero no tiene correo registrado?</h2>
+<p>No se le podrá crear el acceso de usuario hasta que tenga un correo electrónico guardado en sus datos de persona. El sistema lo exige como requisito antes de generar el acceso — primero hay que completar el correo en su ficha de persona.</p>
+</section>
+<section id="por-qué-la-persona-y-el-acceso-de-usuario-están-separados" class="level2">
+<h2>¿Por qué la “persona” y el “acceso de usuario” están separados?</h2>
+<p>Este diseño viene de una idea muy usada en sistemas de gestión como Odoo: cualquier contacto (una persona o empresa registrada) puede existir en el sistema sin necesidad de tener una cuenta con la que iniciar sesión. Solo se crea esa cuenta cuando ese contacto realmente necesita entrar al sistema por su cuenta — por ejemplo, un empleado. De la misma forma, aquí todo barbero se registra primero como persona, y solo si va a consultar sus propias citas y su producción se le crea, además, el acceso de usuario. No todo barbero necesita entrar al sistema, igual que no todo contacto en Odoo necesita una cuenta de usuario.</p>
+</section>
+<section id="un-barbero-con-acceso-puede-registrar-sus-propios-adelantos-o-pagos" class="level2">
+<h2>¿Un barbero con acceso puede registrar sus propios adelantos o pagos?</h2>
+<p>No. Un barbero con acceso de usuario solo puede <strong>consultar</strong> su propia información (su agenda, su producción, su estado de cuenta). Registrar o anular adelantos, pagos y liquidaciones sigue siendo una tarea exclusiva del dueño o administrador del negocio. Ver <a href="06-vista-del-barbero.md">Vista del barbero</a>.</p>
+</section>
+<section id="el-saldo-del-estado-de-cuenta-se-puede-editar-directamente" class="level2">
+<h2>¿El saldo del estado de cuenta se puede editar directamente?</h2>
+<p>No. El saldo siempre es el resultado automático de sumar y restar los movimientos registrados (producción, adelantos, pagos) — nunca un número que se escriba a mano. Si algo está mal, se anula el movimiento incorrecto en vez de editar el saldo. Ver <a href="05-adelantos-pagos-liquidaciones.md">Adelantos, pagos y liquidaciones</a>.</p>
+</section>
+  </main>
+
+  <aside class="toc-sidebar">
+    <h3>En esta página</h3>
+    <nav class="toc-list"><ul>
+<li><a href="#tengo-que-crear-usuario-a-todos-los-barberos">¿Tengo que crear usuario a todos los barberos?</a></li>
+<li><a href="#qué-pasa-si-el-barbero-pierde-su-contraseña">¿Qué pasa si el barbero pierde su contraseña?</a></li>
+<li><a href="#puedo-quitarle-el-acceso-a-un-barbero-después-de-dárselo">¿Puedo quitarle el acceso a un barbero después de dárselo?</a></li>
+<li><a href="#qué-pasa-si-un-barbero-no-tiene-correo-registrado">¿Qué pasa si un barbero no tiene correo registrado?</a></li>
+<li><a href="#por-qué-la-persona-y-el-acceso-de-usuario-están-separados">¿Por qué la “persona” y el “acceso de usuario” están separados?</a></li>
+<li><a href="#un-barbero-con-acceso-puede-registrar-sus-propios-adelantos-o-pagos">¿Un barbero con acceso puede registrar sus propios adelantos o pagos?</a></li>
+<li><a href="#el-saldo-del-estado-de-cuenta-se-puede-editar-directamente">¿El saldo del estado de cuenta se puede editar directamente?</a></li>
+    </ul></nav>
+  </aside>
+</div>
+
+<footer>
+  <p>JATE — Módulo Barbería — Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const codeBlock = btn.nextElementSibling;
+    const code = codeBlock.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copiado';
+      setTimeout(() => { btn.innerText = originalText; }, 2000);
+    });
+  });
+});
+
+const sections = document.querySelectorAll('main section[id]');
+if (sections.length) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.toc-list a').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+}
+</script>
+</body>
+</html>

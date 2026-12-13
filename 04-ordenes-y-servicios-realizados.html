@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Órdenes y servicios realizados — JATE — Módulo Barbería</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --jate-bg: #0b0f19;
+  --jate-bg-elevated: #10182b;
+  --jate-bg-card: #161f35;
+  --jate-border: #232d45;
+  --jate-text: #e7eaf2;
+  --jate-text-secondary: #9aa5bd;
+  --jate-accent: #3b82f6;
+  --jate-accent-light: #60a5fa;
+  --jate-success: #22c55e;
+  --jate-danger: #f87171;
+  --sidebar-width: 290px;
+  --toc-width: 240px;
+  --code-bg: #0d1424;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  background: var(--jate-bg);
+  color: var(--jate-text);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 3px solid var(--jate-accent);
+}
+
+.logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--jate-accent) 0%, var(--jate-accent-light) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.header-text { flex: 1; min-width: 200px; }
+
+h1.header-title {
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+.header-subtitle {
+  font-size: 0.85rem;
+  color: var(--jate-text-secondary);
+  margin: 2px 0 0;
+}
+
+.container {
+  display: flex;
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--jate-bg-elevated);
+  padding: 1.5rem;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  border-right: 1px solid var(--jate-border);
+  flex-shrink: 0;
+}
+
+.toc-sidebar {
+  width: var(--toc-width);
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  height: calc(100vh - 86px);
+  position: sticky;
+  top: 86px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar h3, .toc-sidebar h3 {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--jate-accent);
+}
+
+.sidebar h3:first-child, .toc-sidebar h3:first-child { margin-top: 0; }
+
+.modules-list ul, .toc-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.modules-list li, .toc-list li { margin-bottom: 0.25rem; }
+
+.modules-list a, .toc-list a {
+  text-decoration: none;
+  color: var(--jate-text-secondary);
+  font-size: 0.88rem;
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.modules-list a:hover, .toc-list a:hover, .toc-list a.active {
+  background: rgba(59, 130, 246, 0.14);
+  color: var(--jate-accent-light);
+}
+
+.modules-list a.current {
+  background: var(--jate-accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 3rem;
+  max-width: 820px;
+}
+
+main h1 {
+  font-size: 1.7rem;
+  color: #fff;
+  margin-top: 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--jate-border);
+}
+
+main h2 {
+  color: #fff;
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--jate-border);
+  padding-bottom: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+main h3 {
+  color: var(--jate-accent-light);
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+}
+
+p { margin-bottom: 1rem; color: var(--jate-text); }
+
+a { color: var(--jate-accent-light); }
+
+strong { color: #fff; }
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--jate-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin: 0.5rem 0;
+}
+
+figure { margin: 1.5rem 0; }
+figcaption {
+  font-size: 0.82rem;
+  color: var(--jate-text-secondary);
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+pre {
+  position: relative;
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: inset 0 0 0 1px var(--jate-border);
+  margin: 1.5rem 0;
+}
+
+code { font-family: 'Consolas', 'Monaco', monospace; }
+
+p code, li code {
+  background: var(--jate-bg-card);
+  color: #ffb38a;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  border: 1px solid var(--jate-border);
+}
+
+button.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+button.copy-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+blockquote {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin: 1.25rem 0;
+  border-left: 4px solid var(--jate-accent);
+  background: var(--jate-bg-card);
+  color: var(--jate-text);
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+th, td {
+  border: 1px solid var(--jate-border);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th { background: var(--jate-bg-card); color: #fff; }
+tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+.table-wrap { overflow-x: auto; }
+
+hr { border: none; border-top: 1px solid var(--jate-border); margin: 2rem 0; }
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--jate-bg-elevated);
+  color: var(--jate-text-secondary);
+  border-top: 1px solid var(--jate-border);
+  margin-top: auto;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1150px) {
+  .toc-sidebar { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .container { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--jate-border);
+  }
+  main { padding: 1.5rem; max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 1rem; gap: 0.75rem; }
+  .logo-badge { width: 42px; height: 42px; font-size: 0.9rem; }
+  h1.header-title { font-size: 1.05rem; }
+  main { padding: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">JATE</div>
+  <div class="header-text">
+    <h1 class="header-title">JATE — Módulo Barbería</h1>
+    <p class="header-subtitle">Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+  </div>
+</header>
+
+<div class="container">
+  <aside class="sidebar">
+    <h3>Módulos</h3>
+    <nav class="modules-list"><ul>
+<li><a href="index.html" class="">Inicio</a></li>
+<li><a href="00-introduccion.html" class="">00 · Introducción</a></li>
+<li><a href="01-registrar-barberos.html" class="">01 · Registrar barberos</a></li>
+<li><a href="02-servicios-y-comisiones.html" class="">02 · Servicios y comisiones</a></li>
+<li><a href="03-agenda-de-citas.html" class="">03 · Agenda de citas</a></li>
+<li><a href="04-ordenes-y-servicios-realizados.html" class="current">04 · Órdenes y servicios realizados</a></li>
+<li><a href="05-adelantos-pagos-liquidaciones.html" class="">05 · Adelantos, pagos y liquidaciones</a></li>
+<li><a href="06-vista-del-barbero.html" class="">06 · Vista del barbero</a></li>
+<li><a href="07-empresas-y-acceso.html" class="">07 · Empresas y acceso</a></li>
+<li><a href="08-panel-de-plataforma.html" class="">08 · Panel de plataforma</a></li>
+<li><a href="09-preguntas-frecuentes.html" class="">09 · Preguntas frecuentes</a></li>
+    </ul></nav>
+  </aside>
+
+  <main>
+<h1>Órdenes y servicios realizados</h1>
+<p>Una <strong>orden de servicio</strong> es el registro de lo que efectivamente se le hizo a un cliente en la barbería: qué servicios y/o productos recibió, con qué barbero, y por cuánto. Es la base para calcular la producción y la comisión de cada barbero, y opcionalmente para facturar al cliente.</p>
+<p>Una orden puede crearse manualmente desde cero, o generarse automáticamente a partir de una cita atendida con el botón <strong>Convertir en orden</strong> (ver <a href="03-agenda-de-citas.md">Agenda de citas</a>).</p>
+<figure>
+<img src="images/10-ordenes-lista.png" alt="Lista de órdenes de servicio" />
+<figcaption aria-hidden="true">Lista de órdenes de servicio</figcaption>
+</figure>
+<section id="crear-una-orden-manualmente" class="level2">
+<h2>Crear una orden manualmente</h2>
+<ol type="1">
+<li>En la pantalla <strong>Órdenes de Servicio</strong>, pulsa <strong>Nueva Orden</strong>.</li>
+<li>Selecciona el <strong>Cliente</strong> (opcional al guardar, pero recomendable).</li>
+<li>Agrega una <strong>Nota</strong> si hace falta.</li>
+<li>En la pestaña <strong>Servicios</strong>, pulsa <strong>Agregar Servicio</strong> por cada línea de servicio prestado, y para cada línea indica:
+<ul>
+<li>El <strong>servicio</strong> (o escribe el nombre si no está en el catálogo).</li>
+<li>El <strong>barbero</strong> que lo realizó.</li>
+<li><strong>Cantidad</strong>, <strong>Precio</strong> y <strong>Descuento</strong>.</li>
+<li>El <strong>Total</strong> de la línea y la <strong>Comisión</strong> del barbero se calculan automáticamente.</li>
+</ul></li>
+<li>En la pestaña <strong>Productos</strong> se agregan de la misma forma los productos vendidos (por ejemplo, pomadas o ceras), también con su propio barbero asignado.</li>
+<li>Pulsa <strong>Guardar</strong>.</li>
+</ol>
+<p>Al guardar, la orden queda en estado <strong>Borrador</strong>. Mientras está en borrador se puede seguir editando libremente.</p>
+</section>
+<section id="confirmar-una-orden" class="level2">
+<h2>Confirmar una orden</h2>
+<p>Cuando el servicio ya fue realizado y los datos de la orden son correctos, pulsa <strong>Confirmar</strong>. Esto hace dos cosas:</p>
+<ol type="1">
+<li>Cambia el estado de la orden a <strong>Confirmada</strong>.</li>
+<li>Registra la producción (y la comisión correspondiente) de cada barbero involucrado en el <strong>estado de cuenta</strong> de cada uno — ver <a href="05-adelantos-pagos-liquidaciones.md">Adelantos, pagos y liquidaciones</a>.</li>
+</ol>
+<p>El sistema lo confirma con el mensaje: <em>“Orden confirmada — producción registrada para cada barbero”</em>.</p>
+<p><strong>Importante: una vez confirmada, la orden ya no se puede editar.</strong> Si se necesita corregir algo después de confirmar, debe manejarse por otra vía (por ejemplo, anulando y creando una nueva orden), no editando la ya confirmada.</p>
+</section>
+<section id="facturar-una-orden" class="level2">
+<h2>Facturar una orden</h2>
+<p>Una vez que la orden está <strong>Confirmada</strong>, aparece el botón <strong>Generar factura</strong>. Al pulsarlo:</p>
+<ul>
+<li>La orden pasa al estado <strong>Facturada</strong>.</li>
+<li>Se genera, de forma automática, una <strong>orden de venta</strong> aparte en el módulo de Ventas, con las mismas líneas de servicios y productos, para que desde ahí se continúe con el proceso normal de facturación al cliente.</li>
+<li>La orden de barbería queda marcada con una etiqueta <strong>“Facturada”</strong> y ya no puede volver a enviarse a facturar.</li>
+</ul>
+<p>Facturar es un paso <strong>aparte y opcional</strong> — una orden puede quedarse confirmada (y su producción ya contabilizada para el barbero) sin necesidad de facturarse formalmente al cliente, si así lo decide el negocio.</p>
+</section>
+<section id="estados-de-una-orden" class="level2">
+<h2>Estados de una orden</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Borrador</strong></td>
+<td>Recién creada, se puede editar libremente.</td>
+</tr>
+<tr>
+<td><strong>Confirmada</strong></td>
+<td>La producción ya quedó registrada para cada barbero; ya no se puede editar.</td>
+</tr>
+<tr>
+<td><strong>Facturada</strong></td>
+<td>Se generó una orden de venta en el módulo de Ventas para facturar al cliente.</td>
+</tr>
+<tr>
+<td><strong>Anulada</strong></td>
+<td>La orden fue anulada.</td>
+</tr>
+</tbody>
+</table>
+<p>La lista de <strong>Órdenes de Servicio</strong> permite filtrar por cualquiera de estos estados usando las pestañas de la parte superior.</p>
+</section>
+  </main>
+
+  <aside class="toc-sidebar">
+    <h3>En esta página</h3>
+    <nav class="toc-list"><ul>
+<li><a href="#crear-una-orden-manualmente">Crear una orden manualmente</a></li>
+<li><a href="#confirmar-una-orden">Confirmar una orden</a></li>
+<li><a href="#facturar-una-orden">Facturar una orden</a></li>
+<li><a href="#estados-de-una-orden">Estados de una orden</a></li>
+    </ul></nav>
+  </aside>
+</div>
+
+<footer>
+  <p>JATE — Módulo Barbería — Manual de usuario · Registro de barberos, agenda, comisiones y liquidaciones</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const codeBlock = btn.nextElementSibling;
+    const code = codeBlock.innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = 'Copiado';
+      setTimeout(() => { btn.innerText = originalText; }, 2000);
+    });
+  });
+});
+
+const sections = document.querySelectorAll('main section[id]');
+if (sections.length) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.toc-list a').forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => observer.observe(s));
+}
+</script>
+</body>
+</html>
